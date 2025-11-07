@@ -12,7 +12,7 @@ if ! command -v jq &> /dev/null; then
 fi
 
 # List JSON files
-echo "📚 Available course files:"
+echo "Available course files:"
 json_files=(*.json)
 select file in "${json_files[@]}"; do
     if [[ -n "$file" ]]; then
@@ -33,7 +33,7 @@ output_file="$course_name/${course_name}_attendance_$date_str.json"
 
 main_menu() {
     clear
-    echo "📋 Attendance System for $course_name"
+    echo "Attendance System for $course_name"
     echo "1) Take Attendance"
     echo "2) Edit Today's Attendance"
     echo "3) Reports"
@@ -51,7 +51,7 @@ take_attendance() {
     declare -A attendance
     for student in "${students[@]}"; do
         clear
-        echo "🧑 Student: $student"
+        echo "Student: $student"
         echo "1) Present"
         echo "2) Absent"
         echo "3) Late"
@@ -65,7 +65,7 @@ take_attendance() {
     done
 
     write_attendance_json "${attendance[@]}"
-    echo "✅ Attendance saved to $output_file"
+    echo "Attendance saved to $output_file"
 }
 
 write_attendance_json() {
@@ -89,7 +89,7 @@ edit_attendance() {
 
 
     if [[ ! -f "$output_file" ]]; then
-        echo "⚠️ No attendance file found for today."
+        echo "No attendance file found for today."
         return
     fi
 
@@ -120,11 +120,11 @@ edit_attendance() {
     done
 
     write_attendance_json "${attendance[@]}"
-    echo "✏️ Attendance updated in $output_file"
+    echo "Attendance updated in $output_file"
 }
 
 report_menu() {
-    echo "📊 Reports"
+    echo "Reports"
     echo "1) Attendance % for a specific student"
     echo "2) Overall attendance for all students"
     echo "3) Students with ≥30% Late/Absent"
@@ -180,7 +180,7 @@ report_overall() {
 }
 
 report_flags() {
-    echo "🚨 Students with ≥30% Late/Absent:"
+    echo "Students with ≥30% Late/Absent:"
     for student in "${students[@]}"; do
         total=0
         issues=0
