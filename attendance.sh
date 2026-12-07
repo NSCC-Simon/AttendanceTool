@@ -5,7 +5,7 @@ CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 
-# Check for jq
+# Check for jq here
 if ! command -v jq &> /dev/null; then
     echo "Error: 'jq' is required but not installed. Please install jq and try again."
     exit 1
